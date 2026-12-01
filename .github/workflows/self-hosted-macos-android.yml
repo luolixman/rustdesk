@@ -183,7 +183,7 @@ jobs:
         from pathlib import Path
         p=json.loads(Path('.github/self-hosted.json').read_text())
         root=Path('flutter/build/macos/Build/Products/Release/RustDesk.app')
-        binaries=[f.read_bytes() for f in root.rglob('librustdesk.dylib')]
+        binaries=[f.read_bytes() for f in root.rglob('liblibrustdesk.dylib')]
         if not binaries:
             raise SystemExit('Missing RustDesk native library')
         for value in [p['id_server']+':'+str(p['id_port']),p['relay_server']+':'+str(p['relay_port']),p['public_key']]:
